@@ -330,7 +330,9 @@ def theme_body(rows, info):
 
 
 def readme(rows, themed):
-    cats, themes = sorted({r["category"] for r in rows}), sorted({r["theme"] for r in themed})
+    # National government comes first, the other categories follow from A to Z.
+    cats = sorted({r["category"] for r in rows}, key=lambda c: (c != "National government", c))
+    themes = sorted({r["theme"] for r in themed})
     info = {r["theme"]: r for r in load(THEMES)}
     dates = sorted({r["last_tested"] for r in rows + themed if r["last_tested"]})
     tested = f"**Last tested: {nice(dates[-1])}**" + (f" (some rows are older, back to {nice(dates[0])})" if len(dates) > 1 else "")
@@ -361,7 +363,8 @@ Public map servers and services for Indonesia: ArcGIS REST, WMS, WMTS, WCS and t
 Copy the link in the Service column (not the small `test` link), then open your program below. If a WMS or WCS link does not connect, delete the text after `?`, but keep the `map=` part if there is one.
 """, *[dropdown(f"<b>{name}</b>", steps) for name, steps in HOW_TO], "## Services by theme\n", table(["Theme"] + KINDS + ["Total"], [":--"] + ["--:"] * 6,
             grid + [["**Total**"] + [f"**{sum(r['service'] == k for r in themed)}**" for k in KINDS] + [f"**{len(themed)}**"]]),
-            "Open a theme below. The name in the Service column is the link: click to open it, or right-click to copy it.\n"]
+            "Open a theme below. The name in the Service column is the link: click to open it, or right-click to copy it.\n",
+            "The themes list national and global sources only. For one province, city or regency, use its own server under [Main servers](#main-servers).\n"]
     for t in themes:
         mine = [r for r in themed if r["theme"] == t]
         out.append(dropdown(f"<b>{t}</b> ({len(mine)})", theme_body(mine, info.get(t, {}))))
