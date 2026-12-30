@@ -78,7 +78,7 @@ National government,BP Batam,REST,https://web-gis.bpbatam.go.id/arcgis/rest/serv
 "Provinces, cities and regencies",DI Yogyakarta,REST,https://geoportal.jogjaprov.go.id/server/rest/services,"Data from provincial offices: land, disaster, transport, farming, tourism",Working,,11.2,58,5,1318,1054,0,0,24,2026-12-30,,
 "Provinces, cities and regencies",Jawa Barat Satu Peta,REST,https://satupeta.jabarprov.go.id/arcgis/rest/services,,Not working,Error 404,,,,,,,,,2026-12-30,,"Moved to sapeta.jabarprov.go.id, which has no service list at this path"
 "Provinces, cities and regencies",Jawa Barat Pusdalisbang,REST,http://geodatabase.pusdalisbang.jabarprov.go.id/arcgis/rest/services,,Not working,Domain not found,,,,,,,,,2026-12-30,,
-"Provinces, cities and regencies",Kabupaten Bogor,REST,https://geoportal.bogorkab.go.id/server/rest/services,"Spatial plan (RTRW, RDTR), farmland, permits, villages",Working,,10.71,11,0,249,51,0,0,16,2026-12-30,,
+"Provinces, cities and regencies",Kabupaten Bogor,REST,https://geoportal.bogorkab.go.id/server/rest/services,"Spatial plan (RTRW, RDTR), farmland, permits, villages",Not working,"Server is down (its own message: ""Could not access any server machines""). It worked earlier the same day, with 249 map layers",10.71,,,,,,,,2026-12-30,,
 "Provinces, cities and regencies",Kota Depok,REST,http://idsd.depok.go.id/arcgis/rest/services,,Not working,Domain not found,,,,,,,,,2026-12-30,,
 "Provinces, cities and regencies",Lampung,REST,https://geoportal.lampungprov.go.id/gis/rest/services,,Limited,Access blocked,,,,,,,,,2026-12-30,,Opens only from the government network
 "Provinces, cities and regencies",Aceh,REST,http://gisportal.acehprov.go.id:6080/arcgis/rest/services,,Not working,No answer,,,,,,,,,2026-12-30,,

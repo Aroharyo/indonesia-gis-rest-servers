@@ -233,7 +233,9 @@ def dropdown(title, body, is_open=False):
 
 def server_tables(rows):
     """One category: the working servers, then a dropdown with the rest."""
-    server = lambda r: f"**{r['agency']}**" + small(f"<{r['url']}>")
+    # A WMS, WMTS or WCS link is shown without its long query, but still opens the full layer list.
+    short = lambda u: re.split(r"[?&]service=", u)[0]
+    server = lambda r: f"**{r['agency']}**" + small(f"<{r['url']}>" if short(r["url"]) == r["url"] else f"[{short(r['url'])}]({r['url']})")
     order = lambda r: (KINDS.index(r["service"]), -int(r["map_layers"] or -1))
     ok = sorted((r for r in rows if r["status"] == "Working"), key=order)
     rest = sorted((r for r in rows if r["status"] != "Working"), key=lambda r: r["status"] != "Limited")

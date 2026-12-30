@@ -78,7 +78,7 @@ date,service,url,status,reason,map_layers,map_services,image_services,tile_servi
 2026-12-30,REST,https://geoportal.jogjaprov.go.id/server/rest/services,Working,,1318,1054,0,0
 2026-12-30,REST,https://satupeta.jabarprov.go.id/arcgis/rest/services,Not working,Error 404,,,,
 2026-12-30,REST,http://geodatabase.pusdalisbang.jabarprov.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,https://geoportal.bogorkab.go.id/server/rest/services,Working,,249,51,0,0
+2026-12-30,REST,https://geoportal.bogorkab.go.id/server/rest/services,Not working,"Server is down (its own message: ""Could not access any server machines""). It worked earlier the same day, with 249 map layers",,,,
 2026-12-30,REST,http://idsd.depok.go.id/arcgis/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,https://geoportal.lampungprov.go.id/gis/rest/services,Limited,Access blocked,,,,
 2026-12-30,REST,http://gisportal.acehprov.go.id:6080/arcgis/rest/services,Not working,No answer,,,,
