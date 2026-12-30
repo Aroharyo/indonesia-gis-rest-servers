@@ -12,6 +12,51 @@ Public map servers and services for Indonesia: ArcGIS REST, WMS, WMTS, WCS and t
 - ⚠️ **Limited**: the server is up, but its list is empty, blocked, or opens only from some networks.
 - ❌ **Not working**: the domain is not found, the server gives no answer, or it returns an error.
 
+**How to add a link to your GIS program**
+
+Copy the link in the Service column (not the small `test` link), then open your program below. If a WMS or WCS link does not connect, delete the text after `?`, but keep the `map=` part if there is one.
+
+<details>
+<summary><b>ArcGIS Pro</b></summary>
+
+- **REST, one layer or service**: **Map** tab > **Add Data** > **Data From Path**. Paste the link and click **Add**.
+- **REST, whole server**: **Insert** tab > **Connections** > **Server** > **New ArcGIS Server**. Use the main link without `/rest/services`, for example `https://gis.bnpb.go.id/server`. Leave the user name and password empty.
+- **WMS, WMTS or WCS**: **Insert** tab > **Connections** > **Server** > **New WMS Server**, **New WMTS Server** or **New WCS Server**. Paste the link and click **OK**.
+- **Tiles**: **Map** tab > **Add Data** > **Data From Path**. Paste the link with `{z}`, `{x}` and `{y}` in it.
+- **Vector tiles** (`VectorTileServer`): same as Tiles, but delete everything after `VectorTileServer`.
+
+Server connections are saved in the **Catalog** pane under **Servers**. Open one, right-click a layer, then click **Add To Current Map**.
+
+</details>
+
+<details>
+<summary><b>ArcMap</b></summary>
+
+1. Open the **Catalog** window and expand **GIS Servers**.
+2. Double-click the type you need:
+   - **REST**: **Add ArcGIS Server** > **Use GIS services** > **Next**. Use the main link without `/rest/services`, for example `https://gis.bnpb.go.id/server`. Leave the user name and password empty, then click **Finish**.
+   - **WMS, WMTS or WCS**: **Add WMS Server**, **Add WMTS Server** or **Add WCS Server**. Paste the link and click **OK**.
+3. Open the new connection and drag the service to the map.
+
+Tiles links do not work in ArcMap. Use the REST, WMS or WMTS link of the same data if there is one. Esri retired ArcMap on 1 March 2026, so ArcGIS Pro or QGIS is the safer choice.
+
+</details>
+
+<details>
+<summary><b>QGIS</b></summary>
+
+In the **Browser** panel, right-click the type you need, click the new connection option, give it a name, paste the link and click **OK**. Then open the connection and double-click a layer.
+
+- **REST**: **ArcGIS REST Servers** > **New Connection**. If the link ends with a number, such as `/MapServer/0`, delete `/0` first, then pick the layer from the list. The main link ending in `/rest/services` also works and shows the whole server.
+- **WMS or WMTS**: **WMS/WMTS** > **New Connection**.
+- **WCS**: **WCS** > **New Connection**.
+- **Tiles**: **XYZ Tiles** > **New Connection**. Double-click the connection itself to add it.
+- **Vector tiles** (`VectorTileServer`): **Vector Tiles** > **New ArcGIS Vector Tile Service Connection**. Delete everything after `VectorTileServer`. For other `.pbf` links, use **New Generic Connection** with the full link.
+
+A REST layer can appear twice: once as a picture and once as vector data. Choose the vector one if you need the attributes.
+
+</details>
+
 ## Services by theme
 
 | Theme | REST | WMS | WMTS | WCS | Tiles | Total |

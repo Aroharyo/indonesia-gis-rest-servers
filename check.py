@@ -257,6 +257,33 @@ def dropdown(title, body, is_open=False):
     return f"<details{' open' if is_open else ''}>\n<summary>{title}</summary>\n\n{body}\n</details>\n"
 
 
+# How to add a link in a GIS program: one dropdown each, shown under "What the status means".
+HOW_TO = [("ArcGIS Pro", """- **REST, one layer or service**: **Map** tab > **Add Data** > **Data From Path**. Paste the link and click **Add**.
+- **REST, whole server**: **Insert** tab > **Connections** > **Server** > **New ArcGIS Server**. Use the main link without `/rest/services`, for example `https://gis.bnpb.go.id/server`. Leave the user name and password empty.
+- **WMS, WMTS or WCS**: **Insert** tab > **Connections** > **Server** > **New WMS Server**, **New WMTS Server** or **New WCS Server**. Paste the link and click **OK**.
+- **Tiles**: **Map** tab > **Add Data** > **Data From Path**. Paste the link with `{z}`, `{x}` and `{y}` in it.
+- **Vector tiles** (`VectorTileServer`): same as Tiles, but delete everything after `VectorTileServer`.
+
+Server connections are saved in the **Catalog** pane under **Servers**. Open one, right-click a layer, then click **Add To Current Map**.
+"""), ("ArcMap", """1. Open the **Catalog** window and expand **GIS Servers**.
+2. Double-click the type you need:
+   - **REST**: **Add ArcGIS Server** > **Use GIS services** > **Next**. Use the main link without `/rest/services`, for example `https://gis.bnpb.go.id/server`. Leave the user name and password empty, then click **Finish**.
+   - **WMS, WMTS or WCS**: **Add WMS Server**, **Add WMTS Server** or **Add WCS Server**. Paste the link and click **OK**.
+3. Open the new connection and drag the service to the map.
+
+Tiles links do not work in ArcMap. Use the REST, WMS or WMTS link of the same data if there is one. Esri retired ArcMap on 1 March 2026, so ArcGIS Pro or QGIS is the safer choice.
+"""), ("QGIS", """In the **Browser** panel, right-click the type you need, click the new connection option, give it a name, paste the link and click **OK**. Then open the connection and double-click a layer.
+
+- **REST**: **ArcGIS REST Servers** > **New Connection**. If the link ends with a number, such as `/MapServer/0`, delete `/0` first, then pick the layer from the list. The main link ending in `/rest/services` also works and shows the whole server.
+- **WMS or WMTS**: **WMS/WMTS** > **New Connection**.
+- **WCS**: **WCS** > **New Connection**.
+- **Tiles**: **XYZ Tiles** > **New Connection**. Double-click the connection itself to add it.
+- **Vector tiles** (`VectorTileServer`): **Vector Tiles** > **New ArcGIS Vector Tile Service Connection**. Delete everything after `VectorTileServer`. For other `.pbf` links, use **New Generic Connection** with the full link.
+
+A REST layer can appear twice: once as a picture and once as vector data. Choose the vector one if you need the attributes.
+""")]
+
+
 def server_tables(rows):
     """One category: the working servers, then a dropdown with the rest."""
     # A WMS, WMTS or WCS link is shown without its long query, but still opens the full layer list.
@@ -328,7 +355,11 @@ Public map servers and services for Indonesia: ArcGIS REST, WMS, WMTS, WCS and t
 - ☑️ **Listed**: the server's own list shows this service on the test date, but it was not opened one by one.
 - ⚠️ **Limited**: the server is up, but its list is empty, blocked, or opens only from some networks.
 - ❌ **Not working**: the domain is not found, the server gives no answer, or it returns an error.
-""", "## Services by theme\n", table(["Theme"] + KINDS + ["Total"], [":--"] + ["--:"] * 6,
+
+**How to add a link to your GIS program**
+
+Copy the link in the Service column (not the small `test` link), then open your program below. If a WMS or WCS link does not connect, delete the text after `?`, but keep the `map=` part if there is one.
+""", *[dropdown(f"<b>{name}</b>", steps) for name, steps in HOW_TO], "## Services by theme\n", table(["Theme"] + KINDS + ["Total"], [":--"] + ["--:"] * 6,
             grid + [["**Total**"] + [f"**{sum(r['service'] == k for r in themed)}**" for k in KINDS] + [f"**{len(themed)}**"]]),
             "Open a theme below. The name in the Service column is the link: click to open it, or right-click to copy it.\n"]
     for t in themes:
