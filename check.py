@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA, HISTORY, README = HERE / "data/servers.csv", HERE / "data/history.csv", HERE / "README.md"
-SERVICES = HERE / "data/services.csv"
+SERVICES, THEMES = HERE / "data/services.csv", HERE / "data/themes.csv"
 FIELDS = ["category", "agency", "service", "url", "topics", "status", "reason", "arcgis_version", "folders",
           "locked_folders", "map_layers", "map_services", "image_services", "tile_services",
           "uncounted_services", "last_tested", "rule", "note"]
@@ -100,6 +100,12 @@ def read_sample(body):
     return body
 
 
+def service_list(root_url):
+    """The server's own list of public services (its sitemap), read with a single request."""
+    text = fetch(root_url + "/?f=sitemap", lambda body: body.decode("utf-8", "replace"))
+    return set(re.findall(r"/rest/services/([^<\s]+?Server)\b", text))
+
+
 def count(root_url, root):
     """Open every public folder and service. A service published as both a map and a
     feature service is the same data, so its layers are counted once."""
@@ -152,6 +158,11 @@ def test(row, today, status_only):
             row.update(status="Working", reason="", map_layers=layers)
             return row
         root = get_json(row["url"])
+        if row["rule"] == "status only":
+            names = service_list(row["url"])
+            row.update(map_services=len(names) or "")
+            if not names:
+                root = {"currentVersion": root.get("currentVersion", "")}
         row["arcgis_version"] = root.get("currentVersion", "")
         if root.get("services") or root.get("folders"):
             row["status"], row["reason"] = "Working", ""
@@ -169,6 +180,21 @@ def test(row, today, status_only):
     return row
 
 
+def test_list(rows, today):
+    """Rows with the rule "list": look them up in the server's own list instead of opening each one."""
+    for root in sorted({r["url"].split("/rest/services/")[0] + "/rest/services" for r in rows}):
+        mine = [r for r in rows if r["url"].startswith(root + "/")]
+        try:
+            names, problem = service_list(root), ""
+        except Problem as p:
+            names, problem = set(), p.text
+        for r in mine:
+            found = r["url"][len(root) + 1:] in names
+            r.update(last_tested=today, status="Listed" if found else "Not working",
+                     reason="" if found else problem or "No longer in the server's own list")
+        print(f"Listed {sum(r['status'] == 'Listed' for r in mine)} of {len(mine)}  {root}", flush=True)
+
+
 def test_service(row, today):
     """Open the sample map, tile or record count of one themed service."""
     row["last_tested"] = today
@@ -183,7 +209,7 @@ def test_service(row, today):
 
 # ---------------------------------------------------------------- README
 
-ICON = {"Working": "✅ Working", "Limited": "⚠️ Limited", "Not working": "❌ Not working"}
+ICON = {"Working": "✅ Working", "Listed": "☑️ Listed", "Limited": "⚠️ Limited", "Not working": "❌ Not working"}
 KINDS = ["REST", "WMS", "WMTS", "WCS", "Tiles"]
 num = lambda v: f"{int(v):,}" if str(v).strip() else "–"
 cell = lambda s: str(s).replace("|", "\\|")
@@ -218,7 +244,7 @@ def note(r):
         n = int(r["uncounted_services"])
         bits.append(f"{plural(n, 'service')} locked or failing, so {'their' if n > 1 else 'its'} layers are not counted")
     if r["rule"] == "status only" and r["status"] == "Working":
-        bits.append("Layers not counted: the site asks automated tools not to crawl it")
+        bits.append("Layers not counted: the site asks automated tools not to crawl it, so only its own service list was read")
     return ". ".join(b.rstrip(".") for b in bits if b)
 
 
@@ -236,9 +262,9 @@ def server_tables(rows):
     # A WMS, WMTS or WCS link is shown without its long query, but still opens the full layer list.
     short = lambda u: re.split(r"[?&]service=", u)[0]
     server = lambda r: f"**{r['agency']}**" + small(f"<{r['url']}>" if short(r["url"]) == r["url"] else f"[{short(r['url'])}]({r['url']})")
-    order = lambda r: (KINDS.index(r["service"]), -int(r["map_layers"] or -1))
+    order = lambda r: (r["agency"].casefold(), KINDS.index(r["service"]), r["url"])
     ok = sorted((r for r in rows if r["status"] == "Working"), key=order)
-    rest = sorted((r for r in rows if r["status"] != "Working"), key=lambda r: r["status"] != "Limited")
+    rest = sorted((r for r in rows if r["status"] != "Working"), key=order)
     out = [table(["Server", "Service", "Status", "Map layers", "What it has"], [":--", ":--", ":--", "--:", ":--"],
                  [[server(r), r["service"], status(r), num(r["map_layers"]), r["topics"] + small(note(r))] for r in ok])] if ok else []
     if rest:
@@ -248,70 +274,80 @@ def server_tables(rows):
     return "\n".join(out)
 
 
-def theme_body(rows):
-    """One theme: a table of services, then the tile links as a list so they can be copied."""
+def theme_body(rows, info):
+    """One theme: the main source first if it has one, then the rest, then the tile links as a list."""
     def name(r):
         ids = {"WMS": "Layer", "WMTS": "Layer", "WCS": "Coverage"}.get(r["service"])
         bits = [f"{ids}: `{r['layer_id']}`" if ids else "Picture only" if r["gives"] == "Picture" else "", r["note"]]
         return r["layer"] + small(". ".join(b.rstrip(".") for b in bits if b))
-    mark = lambda r: f"{ICON[r['status']]}" + small(f"[test]({r['test_url']})" + (f", {r['reason']}" if r["reason"] else ""))
+    def mark(r):
+        return ICON[r["status"]] + small(f"[{'open' if r['status'] == 'Listed' else 'test'}]({r['test_url']})" + (f", {r['reason']}" if r["reason"] else ""))
+    def block(part):
+        return table(["Layer", "Service", "Source", "Status"], [":--"] * 4,
+                     [[name(r), f"[{r['service']}]({r['url']})", r["source"], mark(r)] for r in part])
+    rows = sorted(rows, key=lambda r: (r["layer"].casefold(), r["source"], KINDS.index(r["service"])))
     main, tiles = [r for r in rows if r["service"] != "Tiles"], [r for r in rows if r["service"] == "Tiles"]
-    out = [table(["Layer", "Service", "Source", "Status"], [":--"] * 4,
-                 [[name(r), f"[{r['service']}]({r['url']})", r["source"], mark(r)] for r in main])] if main else []
+    out = [info["note"] + "\n"] if info.get("note") else []
+    first = [r for r in main if info.get("main_source") and r["source"].startswith(info["main_source"])]
+    if first:
+        out += [f"**{info['main_source']}** ({len(first)})\n", block(first)]
+        main = [r for r in main if r not in first]
+        out += [f"**Other sources** ({len(main)})\n"] if main else []
+    if main:
+        out.append(block(main))
     if tiles:
         out.append("**Tiles** (paste as an XYZ layer)\n\n" + "\n".join(
-            f"- {ICON[r['status']].split()[0]} {r['source']}: {r['layer']}, {r['gives'][0].lower() + r['gives'][1:]} "
+            f"- {ICON[r['status']].split()[0]} {r['layer']}, {r['source']}, {r['gives'][0].lower() + r['gives'][1:]} "
             f"([test]({r['test_url']}))<br>`{r['url']}`" + small(". ".join(b for b in (r["reason"], r["note"]) if b)) for r in tiles) + "\n")
     return "\n".join(out)
 
 
 def readme(rows, themed):
-    cats, themes = list(dict.fromkeys(r["category"] for r in rows)), sorted({r["theme"] for r in themed})
+    cats, themes = sorted({r["category"] for r in rows}), sorted({r["theme"] for r in themed})
+    info = {r["theme"]: r for r in load(THEMES)}
     dates = sorted({r["last_tested"] for r in rows + themed if r["last_tested"]})
     tested = f"**Last tested: {nice(dates[-1])}**" + (f" (some rows are older, back to {nice(dates[0])})" if len(dates) > 1 else "")
-    is_ok = lambda rs: sum(r["status"] == "Working" for r in rs)
+    n = lambda rs, s: sum(r["status"] == s for r in rs)
     link = lambda t: f"[{t}](#{re.sub(r'[^a-z0-9 -]', '', t.lower()).replace(' ', '-')})"
     by = lambda c, k: [r for r in rows if r["category"] == c and r["service"] == k]
-    split = [[link(c), k] + [sum(r["status"] == s for r in by(c, k)) for s in ICON]
+    split = [[link(c), k] + [n(by(c, k), s) for s in ("Working", "Limited", "Not working")]
              + [f'{total(by(c, k), "map_layers"):,}'] for c in cats for k in KINDS if by(c, k)]
     grid = [[t] + [sum(r["theme"] == t and r["service"] == k for r in themed) or "" for k in KINDS]
             + [sum(r["theme"] == t for r in themed)] for t in themes]
+    listed = f", and {n(themed, 'Listed')} more are listed by their own server" if n(themed, "Listed") else ""
     out = [f"""# Indonesia GIS servers
 
 Public map servers and services for Indonesia: ArcGIS REST, WMS, WMTS, WCS and tiles. Each link shows if it works and when it was tested.
 
-{tested}
-
-- [Main servers](#main-servers): {len(rows)} main links such as `.../rest/services`, by category, with the number of map layers. {is_ok(rows)} work.
-- [Services by theme](#services-by-theme): {len(themed)} ready-to-use layers in {len(themes)} themes. {is_ok(themed)} work.
-
-Links are tested by hand from time to time, not automatically, so a link can change between tests.
+- [Services by theme](#services-by-theme): {len(themed)} ready-to-use layers in {len(themes)} themes. {n(themed, 'Working')} work{listed}.
+- [Main servers](#main-servers): {len(rows)} main links such as `.../rest/services`, by category, with the number of map layers. {n(rows, 'Working')} work.
 
 **What the status means**
 
 - ✅ **Working**: the link opens and gives public data.
+- ☑️ **Listed**: the server's own list shows this service on the test date, but it was not opened one by one.
 - ⚠️ **Limited**: the server is up, but its list is empty, blocked, or opens only from some networks.
 - ❌ **Not working**: the domain is not found, the server gives no answer, or it returns an error.
-
-## Main servers
-""", table(["Category", "Service", "✅ Working", "⚠️ Limited", "❌ Not working", "Map layers"], [":--", ":--", "--:", "--:", "--:", "--:"], split),
-           "To get WMS from an ArcGIS server, open one of its map services, change `/rest/services/` to `/services/`, and add "
-           "`/WMSServer?service=WMS&request=GetCapabilities`. It works only if the agency turned WMS on for that service.\n"]
-    for c in cats:
-        out += [f"### {c}\n", server_tables([r for r in rows if r["category"] == c])]
-    out += ["## Services by theme\n", table(["Theme"] + KINDS + ["Total"], [":--"] + ["--:"] * 6,
+""", "## Services by theme\n", table(["Theme"] + KINDS + ["Total"], [":--"] + ["--:"] * 6,
             grid + [["**Total**"] + [f"**{sum(r['service'] == k for r in themed)}**" for k in KINDS] + [f"**{len(themed)}**"]]),
             "Open a theme below. The name in the Service column is the link: click to open it, or right-click to copy it.\n"]
     for t in themes:
         mine = [r for r in themed if r["theme"] == t]
-        out.append(dropdown(f"<b>{t}</b> ({len(mine)})", theme_body(mine)))
-    out += ["## About this list\n", dropdown("<b>How the numbers are counted</b>", """- **Map layers** are the layers inside map, feature and scene services, or the layers in a WMS, WMTS or WCS list. Features (points, lines, polygons) are not counted.
+        out.append(dropdown(f"<b>{t}</b> ({len(mine)})", theme_body(mine, info.get(t, {}))))
+    out += ["## Main servers\n",
+            table(["Category", "Service", "✅ Working", "⚠️ Limited", "❌ Not working", "Map layers"], [":--", ":--", "--:", "--:", "--:", "--:"], split),
+            "To get WMS from an ArcGIS server, open one of its map services, change `/rest/services/` to `/services/`, and add "
+            "`/WMSServer?service=WMS&request=GetCapabilities`. It works only if the agency turned WMS on for that service.\n"]
+    for c in cats:
+        out += [f"### {c}\n", server_tables([r for r in rows if r["category"] == c])]
+    out += ["## About this list\n", tested + "\n", "Links are tested by hand from time to time, not automatically, so a link can change between tests.\n", dropdown("<b>How the numbers are counted</b>", """- **Map layers** are the layers inside map, feature and scene services, or the layers in a WMS, WMTS or WCS list. Features (points, lines, polygons) are not counted.
 - **Map services** here means map, feature and scene services together.
 - If one service is published as both a map and a feature service, it is counted once.
 - Group headings are not counted, only the layers inside them.
 - Image and tile services have no layer list, so they add nothing to the map layers. That is why the DEMNAS server shows so few.
 - Locked folders, system folders, and folders marked internal or restricted are not opened.
 - The theme lists are a selection, not every layer on every server.
+- The ESDM geoportal asks automated tools not to crawl it, so its services come from the list that each server publishes itself.
 """), dropdown("<b>Test again</b>", """Run this on a computer in Indonesia, because some servers block or drop foreign connections:
 
 ```
@@ -322,6 +358,7 @@ It tests every link, counts the layers, sets the new date, and rebuilds this pag
 
 - [`data/servers.csv`](data/servers.csv): the main servers. Add or edit servers here.
 - [`data/services.csv`](data/services.csv): the services by theme, with full links and test links.
+- [`data/themes.csv`](data/themes.csv): the main source and note of a theme.
 - [`data/history.csv`](data/history.csv): the result of every past test of the main servers.
 """), dropdown("<b>Before you use the data</b>", """This is an unofficial list. A link that opens is not a licence to reuse the data, so check the terms of each agency first. Please do not send heavy traffic to these servers.
 
@@ -367,7 +404,8 @@ def main():
         todo2 = [r for r in themed if key in (r["source"] + r["layer"] + r["url"]).lower()]
         with ThreadPoolExecutor(6) as pool:
             list(pool.map(lambda r: test(r, today, a.status_only), todo))
-            list(pool.map(lambda r: test_service(r, today), todo2))
+            list(pool.map(lambda r: test_service(r, today), [r for r in todo2 if r["rule"] != "list"]))
+        test_list([r for r in todo2 if r["rule"] == "list"], today)
         if len(todo) + len(todo2) > 5 and not any(r["status"] == "Working" for r in todo + todo2):
             raise SystemExit("No server answered. Check your internet connection. Nothing was saved.")
         save(DATA, rows, FIELDS)

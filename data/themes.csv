@@ -1,0 +1,3 @@
+theme,main_source,note
+"Geology, mining and energy",ESDM,"Main source: ESDM geoportal [gis4](https://geoportal.esdm.go.id/gis4/rest/services) (geology, minerals, coal, geothermal), with [gis3](https://geoportal.esdm.go.id/gis3/rest/services) (oil and gas) and [gis5](https://geoportal.esdm.go.id/gis5/rest/services) (electricity, renewable and marine energy)."
+"Population and social",,"BPS has no open map service on the test date. The Bappenas layers below carry official statistics with BPS region codes, and the DI Yogyakarta layers named BPS come from BPS DIY."

@@ -1,124 +1,127 @@
 date,service,url,status,reason,map_layers,map_services,image_services,tile_services
+2026-12-30,REST,https://services.bgr.de/arcgis/rest/services,Working,,2916,174,0,0
+2026-12-30,WMS,https://services.bgr.de/wms/grundwasser/whymap_gwr/?service=WMS&request=GetCapabilities,Working,,11,,,
+2026-12-30,WMS,https://ows.globalfloods.eu/glofas-ows/ows.py?service=WMS&request=GetCapabilities,Working,,74,,,
+2026-12-30,REST,http://www.earthsat.com/ArcGIS/rest/services,Not working,Error 404,,,,
+2026-12-30,WMS,https://tiles.maps.eox.at/wms?service=WMS&request=GetCapabilities,Working,,47,,,
+2026-12-30,WMTS,https://tiles.maps.eox.at/wmts/1.0.0/WMTSCapabilities.xml,Working,,47,,,
+2026-12-30,REST,https://server.arcgisonline.com/ArcGIS/rest/services,Working,,43,25,2,0
+2026-12-30,REST,https://discomap.eea.europa.eu/arcgis/rest/services,Limited,Access blocked,,,,
+2026-12-30,WMS,https://wms.gebco.net/mapserv?service=WMS&request=GetCapabilities,Working,,7,,,
+2026-12-30,REST,http://www.geocommunicator.gov/ArcGIS/rest/services,Not working,Domain not found,,,,
+2026-12-30,WMS,https://www.gmrt.org/services/mapserver/wms_merc?service=WMS&request=GetCapabilities,Working,,1,,,
+2026-12-30,WCS,https://maps.isric.org/mapserv?map=/map/clay.map&service=WCS&version=2.0.1&request=GetCapabilities,Working,,30,,,
+2026-12-30,WMS,https://maps.isric.org/mapserv?map=/map/clay.map&service=WMS&request=GetCapabilities,Working,,30,,,
+2026-12-30,REST,http://1malaysiamap.mygeoportal.gov.my/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,https://mygdimap.mygeoportal.gov.my/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,WMS,https://firms.modaps.eosdis.nasa.gov/mapserver/wms/fires/?service=WMS&request=GetCapabilities,Working,,39,,,
+2026-12-30,WMS,https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?service=WMS&request=GetCapabilities,Working,,1411,,,
+2026-12-30,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/1.0.0/WMTSCapabilities.xml,Working,,1337,,,
+2026-12-30,REST,https://gis.ngdc.noaa.gov/arcgis/rest/services,Working,,2589,92,78,0
+2026-12-30,REST,https://codgis.itos.uga.edu/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,https://navigator.state.or.us/arcgis/rest/services,Working,,78,13,1,0
+2026-12-30,REST,http://ags.pdc.org/ArcGIS/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://gis1.servirglobal.net/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,WMS,https://ows.terrestris.de/osm/service?service=WMS&request=GetCapabilities,Working,,11,,,
+2026-12-30,REST,https://data-gis.unep-wcmc.org/server/rest/services,Working,,209,112,66,39
+2026-12-30,REST,https://watersgeo.epa.gov/arcgis/rest/services,Working,,63,10,0,0
+2026-12-30,REST,https://geo.fas.usda.gov/arcgis2/rest/services,Limited,,,,,
+2026-12-30,REST,https://geo.fas.usda.gov/arcgis1/rest/services,Limited,,,,,
+2026-12-30,REST,http://isse.cr.usgs.gov/ArcGIS/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,http://nhss.cr.usgs.gov/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,http://rmgsc.cr.usgs.gov/ArcGIS/rest/services,Not working,Error 500,,,,
+2026-12-30,REST,https://worldpop.arcgis.com/arcgis/rest/services,Working,,0,0,5,0
+2026-12-30,REST,https://dki-siap.atrbpn.go.id/server/rest/services,Not working,No answer,,,,
+2026-12-30,REST,https://gistaru.atrbpn.go.id/arcgis/rest/services,Limited,"Server is up, but its public list is empty",,,,
+2026-12-30,REST,http://inalandmap.bpn.go.id/ArcGIS/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://geospasial.bappenas.go.id/server/rest/services,Working,,3603,396,0,8
+2026-12-30,REST,https://geoservices.bappenas.go.id:6081/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://simasda.basarnas.go.id/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,http://geoservice.bakosurtanal.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,http://geoservices.big.go.id/arcgis/rest/services,Not working,Error 404,,,,
+2026-12-30,REST,https://geoservices.big.go.id/raster/rest/services,Working,,2,1,153,0
 2026-12-30,REST,https://geoservices.big.go.id/rbi/rest/services,Working,,1928,360,0,66
 2026-12-30,REST,https://geoservices.big.go.id/gis/rest/services,Working,,809,75,0,0
-2026-12-30,REST,https://geoservices.big.go.id/raster/rest/services,Working,,2,1,153,0
-2026-12-30,REST,https://kspservices.big.go.id/satupeta/rest/services,Working,,2,8,0,1
-2026-12-30,REST,http://geoservices.big.go.id/arcgis/rest/services,Not working,Error 404,,,,
 2026-12-30,REST,http://petadesa.big.go.id:6080/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,http://geoservice.bakosurtanal.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://portal.ina-sdi.or.id/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,https://portal.ina-sdi.or.id/gis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,http://geoservices.ina-sdi.or.id/ArcGIS/rest/services,Not working,No answer,,,,
-2026-12-30,REST,http://partmapservices.ina-sdi.or.id/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,https://kspservices.big.go.id/satupeta/rest/services,Working,,2,8,0,1
 2026-12-30,REST,https://gis.bmkg.go.id/arcgis/rest/services,Working,,766,169,0,1
 2026-12-30,REST,https://gis.bnpb.go.id/server/rest/services,Working,,941,639,112,1
 2026-12-30,REST,http://gis.bnpb.go.id:6080/arcgis/rest/services,Not working,No answer,,,,
 2026-12-30,REST,http://inarisk.bnpb.go.id:6080/arcgis/rest/services,Not working,No answer,,,,
 2026-12-30,REST,http://service2.inarisk.bnpb.go.id:6080/arcgis/rest/services,Not working,Error 500 (ArcGIS Server is not set up),,,,
 2026-12-30,REST,https://gis.bnpp.go.id/arcgis/rest/services,Working,,369,136,0,0
-2026-12-30,REST,https://geospasial.bappenas.go.id/server/rest/services,Working,,3603,396,0,8
-2026-12-30,REST,https://geoservices.bappenas.go.id:6081/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,https://gis.dukcapil.kemendagri.go.id/arcgis/rest/services,Working,,89,77,0,1
-2026-12-30,REST,https://geoportal.planologi.kehutanan.go.id/server/rest/services,Working,,1492,77,0,1
-2026-12-30,REST,https://geoportal.menlhk.go.id/server/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://geoportal.menlhk.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,https://dbgis.menlhk.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://webgis.dephut.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://nfms.dephut.go.id/ArcGIS/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,https://gisportal.binamarga.pu.go.id/arcgis/rest/services,Working,,761,636,0,34
-2026-12-30,REST,https://sigi.pu.go.id/portalpupr/rest/services,Not working,Error 500 (not set up),,,,
-2026-12-30,REST,http://sigi.pu.go.id/arcgis/rest/services,Not working,Error 404,,,,
-2026-12-30,REST,http://sigi.pu.go.id:6080/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,http://aset.pu.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://gis.pusjatan.pu.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://202.74.73.122/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,https://gistaru.atrbpn.go.id/arcgis/rest/services,Limited,"Server is up, but its public list is empty",,,,
-2026-12-30,REST,https://dki-siap.atrbpn.go.id/server/rest/services,Not working,No answer,,,,
-2026-12-30,REST,http://inalandmap.bpn.go.id/ArcGIS/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,https://datamigas.esdm.go.id/arcgis/rest/services,Working,,80,26,0,0
-2026-12-30,REST,https://geoportal.esdm.go.id/gis2/rest/services,Working,,,,,
-2026-12-30,REST,https://geoportal.esdm.go.id/gis3/rest/services,Working,,,,,
-2026-12-30,REST,https://geoportal.esdm.go.id/gis4/rest/services,Working,,,,,
-2026-12-30,REST,https://geoportal.esdm.go.id/gis5/rest/services,Working,,,,,
-2026-12-30,REST,https://geoportal.esdm.go.id/monaresia/rest/services,Limited,,,,,
-2026-12-30,REST,https://momi.minerba.esdm.go.id/gisserver/rest/services,Limited,,,,,
+2026-12-30,REST,https://web-gis.bpbatam.go.id/arcgis/rest/services,Working,,45,38,0,0
+2026-12-30,REST,https://geoportal.bps.go.id/server/rest/services,Not working,No answer,,,,
+2026-12-30,WMS,https://geoserver.bps.go.id/wilkerstat/wms?service=WMS&request=GetCapabilities,Not working,No answer,,,,
+2026-12-30,REST,https://sig.bps.go.id/maps/rest/services,Not working,Error 404,,,,
+2026-12-30,REST,http://webgis.den.go.id/arcgis/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,http://103.87.161.75:6080/arcgis/rest/services,Not working,No answer,,,,
 2026-12-30,REST,http://203.189.89.41:6080/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,https://sig01.pertanian.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://sig.pertanian.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://sig.deptan.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://203.190.36.46/ArcGIS/rest/services,Not working,No answer,,,,
-2026-12-30,REST,http://180.250.76.14:6080/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,https://datamigas.esdm.go.id/arcgis/rest/services,Working,,80,26,0,0
+2026-12-30,REST,https://geoportal.esdm.go.id/gis2/rest/services,Limited,"Server is up, but its public list is empty",,,,
+2026-12-30,REST,https://geoportal.esdm.go.id/gis3/rest/services,Working,,,25,,
+2026-12-30,REST,https://geoportal.esdm.go.id/gis4/rest/services,Working,,,38,,
+2026-12-30,REST,https://geoportal.esdm.go.id/gis5/rest/services,Working,,,36,,
+2026-12-30,REST,https://geoportal.esdm.go.id/monaresia/rest/services,Limited,,,,,
+2026-12-30,REST,https://momi.minerba.esdm.go.id/gisserver/rest/services,Limited,,,,,
+2026-12-30,REST,http://geoservices.ina-sdi.or.id/ArcGIS/rest/services,Not working,No answer,,,,
+2026-12-30,REST,http://partmapservices.ina-sdi.or.id/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,http://portal.ina-sdi.or.id/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,https://portal.ina-sdi.or.id/gis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,https://gis.maritim.go.id/server/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://gis.dukcapil.kemendagri.go.id/arcgis/rest/services,Working,,89,77,0,1
+2026-12-30,REST,https://gis-portal.kemendesa.go.id/server/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,http://202.51.112.89:6080/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,https://geoportal.planologi.kehutanan.go.id/server/rest/services,Working,,1492,77,0,1
+2026-12-30,WMS,https://sigap.kehutanan.go.id/sigap-forge-2026/geoserver/ows?service=WMS&request=GetCapabilities,Limited,"Unstable: worked earlier on the test day, then gave no answer",,,,
+2026-12-30,REST,http://nfms.dephut.go.id/ArcGIS/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,http://webgis.dephut.go.id/arcgis/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,http://satupeta.kkp.go.id/gis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://www.ppk-kp3k.kkp.go.id/ArcGIS/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,http://103.7.52.65:6080/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,http://www.ppk-kp3k.kkp.go.id/ArcGIS/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,http://arcgis.sangkuriang.co.id/arcgis/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,https://portal-gis.dephub.go.id/server/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,https://sigita.dephub.go.id/server/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,http://gis.dephub.go.id/ArcGIS/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,http://gis2.dephub.go.id/ArcGIS/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,http://lumbung-geoportal.dephub.go.id:6080/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,https://gis-portal.kemendesa.go.id/server/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://202.51.112.89:6080/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,https://gis.maritim.go.id/server/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://arcgis.sangkuriang.co.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,https://geoportal.bps.go.id/server/rest/services,Not working,No answer,,,,
-2026-12-30,REST,https://sig.bps.go.id/maps/rest/services,Not working,Error 404,,,,
-2026-12-30,REST,https://gis.pusfatja.lapan.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://geoportal.lapan.go.id:6080/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://sigita.dephub.go.id/server/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://sig01.pertanian.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,http://180.250.76.14:6080/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,http://203.190.36.46/ArcGIS/rest/services,Not working,No answer,,,,
+2026-12-30,REST,http://sig.deptan.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,http://sig.pertanian.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://gisportal.binamarga.pu.go.id/arcgis/rest/services,Working,,761,636,0,34
+2026-12-30,REST,http://aset.pu.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,http://202.74.73.122/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,http://gis.pusjatan.pu.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://sigi.pu.go.id/portalpupr/rest/services,Not working,Error 500 (not set up),,,,
+2026-12-30,REST,http://sigi.pu.go.id/arcgis/rest/services,Not working,Error 404,,,,
+2026-12-30,REST,http://sigi.pu.go.id:6080/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,https://dbgis.menlhk.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://geoportal.menlhk.go.id/server/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,http://geoportal.menlhk.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,http://maps.kpu.go.id/arcgis/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,http://116.66.201.53/ArcGIS/rest/services,Not working,No answer,,,,
 2026-12-30,REST,http://202.43.161.180/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,https://simasda.basarnas.go.id/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,http://webgis.den.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://maps.kpu.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,http://geoportal.lapan.go.id:6080/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://gis.pusfatja.lapan.go.id/arcgis/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,https://maps.pln.co.id/arcgis/rest/services,Limited,"Server is up, but its public list is empty",,,,
-2026-12-30,REST,https://web-gis.bpbatam.go.id/arcgis/rest/services,Working,,45,38,0,0
-2026-12-30,REST,https://jakartasatu.jakarta.go.id/server/rest/services,Working,,1072,596,3,2
-2026-12-30,REST,https://tataruang.jakarta.go.id/server/rest/services,Working,,871,541,1,2
-2026-12-30,REST,https://gis-dpmptsp.jakarta.go.id/arcgis/rest/services,Working,,3353,636,2,5
-2026-12-30,REST,https://geoportal.jogjaprov.go.id/server/rest/services,Working,,1318,1054,0,0
-2026-12-30,REST,https://satupeta.jabarprov.go.id/arcgis/rest/services,Not working,Error 404,,,,
-2026-12-30,REST,http://geodatabase.pusdalisbang.jabarprov.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,https://geoportal.bogorkab.go.id/server/rest/services,Not working,"Server is down (its own message: ""Could not access any server machines""). It worked earlier the same day, with 249 map layers",,,,
-2026-12-30,REST,http://idsd.depok.go.id/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,https://geoportal.lampungprov.go.id/gis/rest/services,Limited,Access blocked,,,,
 2026-12-30,REST,http://gisportal.acehprov.go.id:6080/arcgis/rest/services,Not working,No answer,,,,
 2026-12-30,REST,http://123.108.97.62:6080/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,https://geoportal.jogjaprov.go.id/server/rest/services,Working,,1318,1054,0,0
+2026-12-30,REST,https://gis-dpmptsp.jakarta.go.id/arcgis/rest/services,Working,,3353,636,2,5
+2026-12-30,REST,https://jakartasatu.jakarta.go.id/server/rest/services,Working,,1072,596,3,2
+2026-12-30,REST,https://tataruang.jakarta.go.id/server/rest/services,Working,,871,541,1,2
+2026-12-30,REST,http://geodatabase.pusdalisbang.jabarprov.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://satupeta.jabarprov.go.id/arcgis/rest/services,Not working,Error 404,,,,
+2026-12-30,REST,https://geoportal.bogorkab.go.id/server/rest/services,Not working,"Server is down (its own message: ""Could not access any server machines""). It worked earlier the same day, with 249 map layers",,,,
 2026-12-30,REST,http://gis.pidiejayakab.go.id:8399/arcgis/rest/services,Not working,No answer,,,,
 2026-12-30,REST,http://geoportal.kalselprov.go.id:6080/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,https://portal-simtaru.kaltimprov.go.id/server/rest/services,Working,,407,104,0,0
+2026-12-30,REST,http://222.124.31.141:6080/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,http://jdsd.kaltimprov.go.id:6080/arcgis/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,https://rbi-spasial.kaltimprov.go.id/arcgis/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,http://geospasial-sda.pu.kaltimprov.go.id:6080/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://jdsd.kaltimprov.go.id:6080/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://222.124.31.141:6080/arcgis/rest/services,Not working,No answer,,,,
+2026-12-30,REST,https://portal-simtaru.kaltimprov.go.id/server/rest/services,Working,,407,104,0,0
 2026-12-30,REST,http://simtaru.bappeda.balikpapan.go.id:6080/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,https://server.arcgisonline.com/ArcGIS/rest/services,Working,,43,25,2,0
-2026-12-30,REST,https://geo.fas.usda.gov/arcgis1/rest/services,Limited,,,,,
-2026-12-30,REST,https://geo.fas.usda.gov/arcgis2/rest/services,Limited,,,,,
-2026-12-30,REST,https://gis.ngdc.noaa.gov/arcgis/rest/services,Working,,2589,92,78,0
-2026-12-30,REST,https://data-gis.unep-wcmc.org/server/rest/services,Working,,209,112,66,39
-2026-12-30,REST,https://services.bgr.de/arcgis/rest/services,Working,,2916,174,0,0
-2026-12-30,REST,https://watersgeo.epa.gov/arcgis/rest/services,Working,,63,10,0,0
-2026-12-30,REST,https://navigator.state.or.us/arcgis/rest/services,Working,,78,13,1,0
-2026-12-30,REST,https://gis1.servirglobal.net/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,http://ags.pdc.org/ArcGIS/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://1malaysiamap.mygeoportal.gov.my/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,https://mygdimap.mygeoportal.gov.my/arcgis/rest/services,Not working,No answer,,,,
-2026-12-30,REST,http://rmgsc.cr.usgs.gov/ArcGIS/rest/services,Not working,Error 500,,,,
-2026-12-30,REST,http://nhss.cr.usgs.gov/arcgis/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,http://isse.cr.usgs.gov/ArcGIS/rest/services,Not working,Domain not found,,,,
-2026-12-30,REST,https://discomap.eea.europa.eu/arcgis/rest/services,Limited,Access blocked,,,,
-2026-12-30,REST,http://www.earthsat.com/ArcGIS/rest/services,Not working,Error 404,,,,
-2026-12-30,REST,http://www.geocommunicator.gov/ArcGIS/rest/services,Not working,Domain not found,,,,
-2026-12-30,WMS,https://sigap.kehutanan.go.id/sigap-forge-2026/geoserver/ows?service=WMS&request=GetCapabilities,Limited,"Unstable: worked earlier on the test day, then gave no answer",,,,
-2026-12-30,WMS,https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?service=WMS&request=GetCapabilities,Working,,1411,,,
-2026-12-30,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/1.0.0/WMTSCapabilities.xml,Working,,1337,,,
-2026-12-30,WMS,https://ows.globalfloods.eu/glofas-ows/ows.py?service=WMS&request=GetCapabilities,Working,,74,,,
-2026-12-30,WMS,https://tiles.maps.eox.at/wms?service=WMS&request=GetCapabilities,Working,,47,,,
-2026-12-30,WMTS,https://tiles.maps.eox.at/wmts/1.0.0/WMTSCapabilities.xml,Working,,47,,,
-2026-12-30,WMS,https://firms.modaps.eosdis.nasa.gov/mapserver/wms/fires/?service=WMS&request=GetCapabilities,Working,,39,,,
-2026-12-30,WMS,https://maps.isric.org/mapserv?map=/map/clay.map&service=WMS&request=GetCapabilities,Working,,30,,,
-2026-12-30,WCS,https://maps.isric.org/mapserv?map=/map/clay.map&service=WCS&version=2.0.1&request=GetCapabilities,Working,,30,,,
-2026-12-30,WMS,https://services.bgr.de/wms/grundwasser/whymap_gwr/?service=WMS&request=GetCapabilities,Working,,11,,,
-2026-12-30,WMS,https://ows.terrestris.de/osm/service?service=WMS&request=GetCapabilities,Working,,11,,,
-2026-12-30,WMS,https://wms.gebco.net/mapserv?service=WMS&request=GetCapabilities,Working,,7,,,
-2026-12-30,WMS,https://www.gmrt.org/services/mapserver/wms_merc?service=WMS&request=GetCapabilities,Working,,1,,,
+2026-12-30,REST,http://idsd.depok.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://geoportal.lampungprov.go.id/gis/rest/services,Limited,Access blocked,,,,
