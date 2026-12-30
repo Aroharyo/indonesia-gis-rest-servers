@@ -32,6 +32,7 @@ date,service,url,status,reason,map_layers,map_services,image_services,tile_servi
 2026-12-30,REST,http://rmgsc.cr.usgs.gov/ArcGIS/rest/services,Not working,Error 500,,,,
 2026-12-30,REST,https://worldpop.arcgis.com/arcgis/rest/services,Working,,0,0,5,0
 2026-12-30,REST,https://dki-siap.atrbpn.go.id/server/rest/services,Not working,No answer,,,,
+2026-12-30,WMS,https://geosvc.atrbpn.go.id/geoserver/ows?service=WMS&request=GetCapabilities,Not working,No answer,,,,
 2026-12-30,REST,https://gistaru.atrbpn.go.id/arcgis/rest/services,Limited,"Server is up, but its public list is empty",,,,
 2026-12-30,REST,http://inalandmap.bpn.go.id/ArcGIS/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,https://geospasial.bappenas.go.id/server/rest/services,Working,,3603,396,0,8
@@ -79,6 +80,7 @@ date,service,url,status,reason,map_layers,map_services,image_services,tile_servi
 2026-12-30,REST,http://satupeta.kkp.go.id/gis/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,http://103.7.52.65:6080/arcgis/rest/services,Not working,No answer,,,,
 2026-12-30,REST,http://www.ppk-kp3k.kkp.go.id/ArcGIS/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://sipkn.kemenkeu.go.id/arcgis/rest/services,Working,,57,32,0,0
 2026-12-30,REST,http://arcgis.sangkuriang.co.id/arcgis/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,https://portal-gis.dephub.go.id/server/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,http://gis.dephub.go.id/ArcGIS/rest/services,Not working,Domain not found,,,,
@@ -89,6 +91,7 @@ date,service,url,status,reason,map_layers,map_services,image_services,tile_servi
 2026-12-30,REST,http://180.250.76.14:6080/arcgis/rest/services,Not working,No answer,,,,
 2026-12-30,REST,http://203.190.36.46/ArcGIS/rest/services,Not working,No answer,,,,
 2026-12-30,REST,http://sig.deptan.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://geoportal.pertanian.go.id/arcgis/rest/services,Limited,"Server is up and lists its folders, but opening them fails",,,,
 2026-12-30,REST,http://sig.pertanian.go.id/arcgis/rest/services,Not working,Domain not found,,,,
 2026-12-30,REST,https://gisportal.binamarga.pu.go.id/arcgis/rest/services,Working,,761,636,0,34
 2026-12-30,REST,http://aset.pu.go.id/arcgis/rest/services,Not working,Domain not found,,,,
@@ -124,4 +127,5 @@ date,service,url,status,reason,map_layers,map_services,image_services,tile_servi
 2026-12-30,REST,https://portal-simtaru.kaltimprov.go.id/server/rest/services,Working,,407,104,0,0
 2026-12-30,REST,http://simtaru.bappeda.balikpapan.go.id:6080/arcgis/rest/services,Not working,No answer,,,,
 2026-12-30,REST,http://idsd.depok.go.id/arcgis/rest/services,Not working,Domain not found,,,,
+2026-12-30,REST,https://maps.tangerangkota.go.id/arcgis/rest/services,Working,,659,350,3,2
 2026-12-30,REST,https://geoportal.lampungprov.go.id/gis/rest/services,Limited,Access blocked,,,,

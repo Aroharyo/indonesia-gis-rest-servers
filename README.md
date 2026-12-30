@@ -2,8 +2,8 @@
 
 Public map servers and services for Indonesia: ArcGIS REST, WMS, WMTS, WCS and tiles. Each link shows if it works and when it was tested.
 
-- [Services by theme](#services-by-theme): 563 ready-to-use layers in 21 themes. 455 work, and 95 more are listed by their own server.
-- [Main servers](#main-servers): 126 main links such as `.../rest/services`, by category, with the number of map layers. 40 work.
+- [Services by theme](#services-by-theme): 576 ready-to-use layers in 21 themes. 468 work, and 95 more are listed by their own server.
+- [Main servers](#main-servers): 130 main links such as `.../rest/services`, by category, with the number of map layers. 42 work.
 
 **What the status means**
 
@@ -28,16 +28,16 @@ Public map servers and services for Indonesia: ArcGIS REST, WMS, WMTS, WCS and t
 | Geomorphology | 6 |  |  |  | 1 | 7 |
 | Hazard and disaster | 42 | 12 |  | 2 |  | 56 |
 | Imagery | 1 | 3 | 3 |  | 2 | 9 |
-| Land and permits | 6 |  |  |  |  | 6 |
-| Land cover | 9 | 1 |  |  | 1 | 11 |
+| Land and permits | 14 |  |  |  | 1 | 15 |
+| Land cover | 11 | 1 |  |  | 1 | 13 |
 | Population and social | 38 | 4 |  |  |  | 42 |
 | Public facilities | 29 |  |  |  |  | 29 |
-| Soil |  | 7 |  | 7 |  | 14 |
-| Spatial planning | 26 | 3 |  |  |  | 29 |
+| Soil | 1 | 7 |  | 7 |  | 15 |
+| Spatial planning | 27 | 3 |  |  |  | 30 |
 | Transport and infrastructure | 39 | 1 |  |  |  | 40 |
 | Water | 26 | 1 |  |  | 1 | 28 |
 | Weather and climate | 18 | 4 | 2 |  | 3 | 27 |
-| **Total** | **463** | **53** | **12** | **9** | **26** | **563** |
+| **Total** | **475** | **53** | **12** | **9** | **27** | **576** |
 
 Open a theme below. The name in the Service column is the link: click to open it, or right-click to copy it.
 
@@ -505,21 +505,35 @@ Main source: ESDM geoportal [gis4](https://geoportal.esdm.go.id/gis4/rest/servic
 </details>
 
 <details>
-<summary><b>Land and permits</b> (6)</summary>
+<summary><b>Land and permits</b> (15)</summary>
+
+BHUMI, the land map of ATR/BPN, is not in this list because its site rules limit automated use, and the older ATR/BPN servers are locked or offline. The layers below are the closest open alternatives. Most cover one province or city, not all of Indonesia.
 
 | Layer | Service | Source | Status |
 | :-- | :-- | :-- | :-- |
 | Aset HPL | [REST](https://jakartasatu.jakarta.go.id/server/rest/services/PETA_JAKARTA/Aset_HPL/MapServer/0) | Jakarta Satu | ✅ Working<br><sub>[test](https://jakartasatu.jakarta.go.id/server/rest/services/PETA_JAKARTA/Aset_HPL/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 | Aset Siera | [REST](https://jakartasatu.jakarta.go.id/server/rest/services/BPAD/Aset_Siera/MapServer/0) | Jakarta Satu | ✅ Working<br><sub>[test](https://jakartasatu.jakarta.go.id/server/rest/services/BPAD/Aset_Siera/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
+| Bidang tanah (persil) BPN 2021, Jakarta<br><sub>Layers 6-10, one per city. Has parcel number (NIB), type of right and area, no owner names</sub> | [REST](https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer) | Jakarta Satu | ✅ Working<br><sub>[test](https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer/6/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 | Billboards | [REST](https://tataruang.jakarta.go.id/server/rest/services/Reklame/REKLAME_MASTER/MapServer/0) | Jakarta Tata Ruang | ✅ Working<br><sub>[test](https://tataruang.jakarta.go.id/server/rest/services/Reklame/REKLAME_MASTER/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
+| Harga tanah rata-rata per kecamatan, Jakarta | [REST](https://sipkn.kemenkeu.go.id/arcgis/rest/services/Peta_Harga_Tanah_DKI_Jakarta/MapServer/0) | Kementerian Keuangan (DJKN) | ✅ Working<br><sub>[test](https://sipkn.kemenkeu.go.id/arcgis/rest/services/Peta_Harga_Tanah_DKI_Jakarta/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
+| Ketersediaan tanah<br><sub>By land right, zone and land suitability</sub> | [REST](https://geoportal.jogjaprov.go.id/server/rest/services/Hosted/Ketersediaan_Tanah/FeatureServer/0) | DI Yogyakarta | ✅ Working<br><sub>[test](https://geoportal.jogjaprov.go.id/server/rest/services/Hosted/Ketersediaan_Tanah/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
+| Lahan pangan berkelanjutan (LP2B), DIY, October 2026 | [REST](https://geoportal.jogjaprov.go.id/server/rest/services/DISPERTARU/LP2B_30Okt2026/MapServer/0) | DI Yogyakarta | ✅ Working<br><sub>[test](https://geoportal.jogjaprov.go.id/server/rest/services/DISPERTARU/LP2B_30Okt2026/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
+| Lahan Sawah Dilindungi (LSD), DIY | [REST](https://geoportal.jogjaprov.go.id/server/rest/services/DISPERTARU/LSD/MapServer/0) | DI Yogyakarta | ✅ Working<br><sub>[test](https://geoportal.jogjaprov.go.id/server/rest/services/DISPERTARU/LSD/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 | Permits and land (forest, oil and gas, plantations)<br><sub>Picture only. Sub-layers cannot be queried</sub> | [REST](https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer) | BIG Satu Peta (KSP) | ✅ Working<br><sub>[test](https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/export?bbox=95,-11,141,6&bboxSR=4326&size=800,300&format=png32&transparent=true&f=image)</sub> |
 | Peta Aset KIB C (Bangunan) | [REST](https://jakartasatu.jakarta.go.id/server/rest/services/Gedung_Pemda/Peta_Aset_View/MapServer/0) | Jakarta Satu | ✅ Working<br><sub>[test](https://jakartasatu.jakarta.go.id/server/rest/services/Gedung_Pemda/Peta_Aset_View/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 | Tanah desa Bantul | [REST](https://geoportal.jogjaprov.go.id/server/rest/services/Hosted/34_02_TANAH_DESA_BANTUL/FeatureServer/0) | DI Yogyakarta | ✅ Working<br><sub>[test](https://geoportal.jogjaprov.go.id/server/rest/services/Hosted/34_02_TANAH_DESA_BANTUL/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
+| Tanah desa, DIY | [REST](https://geoportal.jogjaprov.go.id/server/rest/services/DISPERTARU/Tanah_Desa_DIY/MapServer/0) | DI Yogyakarta | ✅ Working<br><sub>[test](https://geoportal.jogjaprov.go.id/server/rest/services/DISPERTARU/Tanah_Desa_DIY/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
+| Tanah milik negara (BMN), Indonesia<br><sub>State-owned land as points</sub> | [REST](https://sipkn.kemenkeu.go.id/arcgis/rest/services/Dashboard/Peta_Kerentanan_Banjir/MapServer/1) | Kementerian Keuangan (DJKN) | ✅ Working<br><sub>[test](https://sipkn.kemenkeu.go.id/arcgis/rest/services/Dashboard/Peta_Kerentanan_Banjir/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
+| Zona NJOP 2024, Jakarta<br><sub>10 value classes, with lowest and highest NJOP</sub> | [REST](https://gis-dpmptsp.jakarta.go.id/arcgis/rest/services/Hosted/njop_2024/FeatureServer/0) | Jakarta DPMPTSP | ✅ Working<br><sub>[test](https://gis-dpmptsp.jakarta.go.id/arcgis/rest/services/Hosted/njop_2024/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
+
+**Tiles** (paste as an XYZ layer)
+
+- ✅ Hak atas tanah BPN 2021, Jakarta, Jakarta DPMPTSP, raster ([test](https://gis-dpmptsp.jakarta.go.id/arcgis/rest/services/Hosted/Hak_Atas_Tanah_BPN_2021/MapServer/tile/15/16952/26106))<br>`https://gis-dpmptsp.jakarta.go.id/arcgis/rest/services/Hosted/Hak_Atas_Tanah_BPN_2021/MapServer/tile/{z}/{y}/{x}`
 
 </details>
 
 <details>
-<summary><b>Land cover</b> (11)</summary>
+<summary><b>Land cover</b> (13)</summary>
 
 | Layer | Service | Source | Status |
 | :-- | :-- | :-- | :-- |
@@ -529,10 +543,12 @@ Main source: ESDM geoportal [gis4](https://geoportal.esdm.go.id/gis4/rest/servic
 | Lahan kritis<br><sub>Picture only</sub> | [REST](https://geoportal.planologi.kehutanan.go.id/server/rest/services/Peta_Interaktif_2026/LAHAN_KRITIS_AR_50K/MapServer) | Kementerian Kehutanan | ✅ Working<br><sub>[test](https://geoportal.planologi.kehutanan.go.id/server/rest/services/Peta_Interaktif_2026/LAHAN_KRITIS_AR_50K/MapServer/export?bbox=113,-2,115,0&bboxSR=4326&size=500,500&format=png&f=image)</sub> |
 | Land cover 2025<br><sub>Picture only</sub> | [REST](https://geoportal.planologi.kehutanan.go.id/server/rest/services/Peta_Interaktif_2026/PL_AR_250K/MapServer) | Kementerian Kehutanan | ✅ Working<br><sub>[test](https://geoportal.planologi.kehutanan.go.id/server/rest/services/Peta_Interaktif_2026/PL_AR_250K/MapServer/export?bbox=113,-2,115,0&bboxSR=4326&size=500,500&format=png&f=image)</sub> |
 | Land cover Kendari<br><sub>Layer: `0`. Zoom in to see it</sub> | [WMS](https://geoservices.big.go.id/rbi/services/RBI_SULTRA/Penutup_Lahan_Kendari/MapServer/WMSServer?service=WMS&request=GetCapabilities) | BIG (Rupabumi) | ✅ Working<br><sub>[test](https://geoservices.big.go.id/rbi/services/RBI_SULTRA/Penutup_Lahan_Kendari/MapServer/WMSServer?service=WMS&version=1.3.0&request=GetMap&layers=0&styles=&crs=CRS:84&bbox=122.5,-4.02,122.55,-3.97&width=500&height=500&format=image/png)</sub> |
+| Penggunaan lahan 2021, Jakarta | [REST](https://jakartasatu.jakarta.go.id/server/rest/services/Penggunaan_Lahan_2021/MapServer/0) | Jakarta Satu | ✅ Working<br><sub>[test](https://jakartasatu.jakarta.go.id/server/rest/services/Penggunaan_Lahan_2021/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 | Penutup Lahan | [REST](https://geoservices.big.go.id/rbi/rest/services/RBI_SULTRA/Penutup_Lahan_Kendari/MapServer/0) | BIG (Rupabumi) | ✅ Working<br><sub>[test](https://geoservices.big.go.id/rbi/rest/services/RBI_SULTRA/Penutup_Lahan_Kendari/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 | Penutup Lahan (Garis) (RBI 2014 25K ACEH01 PENUTUPLAHAN) | [REST](https://geoservices.big.go.id/rbi/rest/services/PENUTUPLAHAN/RBI_2014_25K_ACEH01_PENUTUPLAHAN/MapServer/0) | BIG (Rupabumi) | ✅ Working<br><sub>[test](https://geoservices.big.go.id/rbi/rest/services/PENUTUPLAHAN/RBI_2014_25K_ACEH01_PENUTUPLAHAN/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 | Penutup Lahan (Garis) (RBI 2014 25K ACEH04 PENUTUPLAHAN) | [REST](https://geoservices.big.go.id/rbi/rest/services/PENUTUPLAHAN/RBI_2014_25K_ACEH04_PENUTUPLAHAN/MapServer/0) | BIG (Rupabumi) | ✅ Working<br><sub>[test](https://geoservices.big.go.id/rbi/rest/services/PENUTUPLAHAN/RBI_2014_25K_ACEH04_PENUTUPLAHAN/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 | Sentinel-2 10 m land cover<br><sub>Picture only</sub> | [REST](https://ic.imagery1.arcgis.com/arcgis/rest/services/Sentinel2_10m_LandCover/ImageServer) | Esri / Impact Observatory | ✅ Working<br><sub>[test](https://ic.imagery1.arcgis.com/arcgis/rest/services/Sentinel2_10m_LandCover/ImageServer/exportImage?bbox=106.6,-6.4,107,-6&bboxSR=4326&size=500,500&format=png&f=image)</sub> |
+| Tutupan lahan, Kota Tangerang | [REST](https://maps.tangerangkota.go.id/arcgis/rest/services/BAPPEDA/TutupanLahan/MapServer/0) | Kota Tangerang | ✅ Working<br><sub>[test](https://maps.tangerangkota.go.id/arcgis/rest/services/BAPPEDA/TutupanLahan/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 
 **Tiles** (paste as an XYZ layer)
 
@@ -630,7 +646,7 @@ BPS has no open map service on the test date. The Bappenas layers below carry of
 </details>
 
 <details>
-<summary><b>Soil</b> (14)</summary>
+<summary><b>Soil</b> (15)</summary>
 
 | Layer | Service | Source | Status |
 | :-- | :-- | :-- | :-- |
@@ -640,6 +656,7 @@ BPS has no open map service on the test date. The Bappenas layers below carry of
 | Cation exchange capacity<br><sub>Coverage: `cec_0-5cm_mean`. 0-5 cm depth; other depths available</sub> | [WCS](https://maps.isric.org/mapserv?map=/map/cec.map&SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCapabilities) | ISRIC SoilGrids | ✅ Working<br><sub>[test](https://maps.isric.org/mapserv?map=/map/cec.map&SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=cec_0-5cm_mean&FORMAT=image/tiff&SUBSET=long(106.5,107)&SUBSET=lat(-6.8,-6.3)&SUBSETTINGCRS=http://www.opengis.net/def/crs/EPSG/0/4326&OUTPUTCRS=http://www.opengis.net/def/crs/EPSG/0/4326)</sub> |
 | Clay content<br><sub>Layer: `clay_0-5cm_mean`. 0-5 cm depth; other depths available</sub> | [WMS](https://maps.isric.org/mapserv?map=/map/clay.map&service=WMS&request=GetCapabilities) | ISRIC SoilGrids | ✅ Working<br><sub>[test](https://maps.isric.org/mapserv?map=/map/clay.map&service=WMS&version=1.3.0&request=GetMap&layers=clay_0-5cm_mean&styles=&crs=EPSG:4326&bbox=-8,106,-6,109&width=400&height=300&format=image/png)</sub> |
 | Clay content<br><sub>Coverage: `clay_0-5cm_mean`. 0-5 cm depth; other depths available</sub> | [WCS](https://maps.isric.org/mapserv?map=/map/clay.map&SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCapabilities) | ISRIC SoilGrids | ✅ Working<br><sub>[test](https://maps.isric.org/mapserv?map=/map/clay.map&SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=clay_0-5cm_mean&FORMAT=image/tiff&SUBSET=long(106.5,107)&SUBSET=lat(-6.8,-6.3)&SUBSETTINGCRS=http://www.opengis.net/def/crs/EPSG/0/4326&OUTPUTCRS=http://www.opengis.net/def/crs/EPSG/0/4326)</sub> |
+| Jenis tanah, Kota Tangerang | [REST](https://maps.tangerangkota.go.id/arcgis/rest/services/BAPPEDA/JenisTanah/MapServer/0) | Kota Tangerang | ✅ Working<br><sub>[test](https://maps.tangerangkota.go.id/arcgis/rest/services/BAPPEDA/JenisTanah/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 | Nitrogen<br><sub>Layer: `nitrogen_0-5cm_mean`. 0-5 cm depth; other depths available</sub> | [WMS](https://maps.isric.org/mapserv?map=/map/nitrogen.map&service=WMS&request=GetCapabilities) | ISRIC SoilGrids | ✅ Working<br><sub>[test](https://maps.isric.org/mapserv?map=/map/nitrogen.map&service=WMS&version=1.3.0&request=GetMap&layers=nitrogen_0-5cm_mean&styles=&crs=EPSG:4326&bbox=-8,106,-6,109&width=400&height=300&format=image/png)</sub> |
 | Nitrogen<br><sub>Coverage: `nitrogen_0-5cm_mean`. 0-5 cm depth; other depths available</sub> | [WCS](https://maps.isric.org/mapserv?map=/map/nitrogen.map&SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCapabilities) | ISRIC SoilGrids | ✅ Working<br><sub>[test](https://maps.isric.org/mapserv?map=/map/nitrogen.map&SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=nitrogen_0-5cm_mean&FORMAT=image/tiff&SUBSET=long(106.5,107)&SUBSET=lat(-6.8,-6.3)&SUBSETTINGCRS=http://www.opengis.net/def/crs/EPSG/0/4326&OUTPUTCRS=http://www.opengis.net/def/crs/EPSG/0/4326)</sub> |
 | Sand content<br><sub>Layer: `sand_0-5cm_mean`. 0-5 cm depth; other depths available</sub> | [WMS](https://maps.isric.org/mapserv?map=/map/sand.map&service=WMS&request=GetCapabilities) | ISRIC SoilGrids | ✅ Working<br><sub>[test](https://maps.isric.org/mapserv?map=/map/sand.map&service=WMS&version=1.3.0&request=GetMap&layers=sand_0-5cm_mean&styles=&crs=EPSG:4326&bbox=-8,106,-6,109&width=400&height=300&format=image/png)</sub> |
@@ -652,7 +669,7 @@ BPS has no open map service on the test date. The Bappenas layers below carry of
 </details>
 
 <details>
-<summary><b>Spatial planning</b> (29)</summary>
+<summary><b>Spatial planning</b> (30)</summary>
 
 | Layer | Service | Source | Status |
 | :-- | :-- | :-- | :-- |
@@ -672,6 +689,7 @@ BPS has no open map service on the test date. The Bappenas layers below carry of
 | Pola ruang RTRW Kaltim 2023<br><sub>Picture only. Feature download timed out</sub> | [REST](https://portal-simtaru.kaltimprov.go.id/server/rest/services/POLA_RUANG_KALTIM_2023/MapServer) | Kaltim SIMTARU | ✅ Working<br><sub>[test](https://portal-simtaru.kaltimprov.go.id/server/rest/services/POLA_RUANG_KALTIM_2023/MapServer/export?bbox=115,-2,119,2&bboxSR=4326&size=500,500&format=png&f=image)</sub> |
 | Pola ruang RTRW Kaltim 2023<br><sub>Layer: `0`. Slow when zoomed out</sub> | [WMS](https://portal-simtaru.kaltimprov.go.id/server/services/POLA_RUANG_KALTIM_2023/MapServer/WMSServer?service=WMS&request=GetCapabilities) | Kaltim SIMTARU | ✅ Working<br><sub>[test](https://portal-simtaru.kaltimprov.go.id/server/services/POLA_RUANG_KALTIM_2023/MapServer/WMSServer?service=WMS&version=1.3.0&request=GetMap&layers=0&styles=&crs=CRS:84&bbox=116.8,-1.4,117.2,-1&width=500&height=500&format=image/png)</sub> |
 | RDTR 2014 | [REST](https://jakartasatu.jakarta.go.id/server/rest/services/RDTR/RDTR_2014/MapServer/0) | Jakarta Satu | ✅ Working<br><sub>[test](https://jakartasatu.jakarta.go.id/server/rest/services/RDTR/RDTR_2014/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
+| RDTR 2023-2043, Kota Tangerang | [REST](https://maps.tangerangkota.go.id/arcgis/rest/services/RDTR/rdtr_2023_2043/MapServer/0) | Kota Tangerang | ✅ Working<br><sub>[test](https://maps.tangerangkota.go.id/arcgis/rest/services/RDTR/rdtr_2023_2043/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 | RDTR Samarinda Utara | [REST](https://portal-simtaru.kaltimprov.go.id/server/rest/services/PETA_RDTR/MapServer/106) | Kaltim SIMTARU | ✅ Working<br><sub>[test](https://portal-simtaru.kaltimprov.go.id/server/rest/services/PETA_RDTR/MapServer/106/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 | Rencana Dimensi Sungai | [REST](https://jakartasatu.jakarta.go.id/server/rest/services/Peta_Operasional_UTM/Peta_Rencana_Kota_v2_Feature/MapServer/0) | Jakarta Satu | ✅ Working<br><sub>[test](https://jakartasatu.jakarta.go.id/server/rest/services/Peta_Operasional_UTM/Peta_Rencana_Kota_v2_Feature/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json)</sub> |
 | Rencana Pengembangan Pusat Pelayanan (RDTR Ciampea) | [REST](https://geoportal.bogorkab.go.id/server/rest/services/RDTR/RDTR_Ciampea/MapServer/1) | Kabupaten Bogor | ❌ Not working<br><sub>[test](https://geoportal.bogorkab.go.id/server/rest/services/RDTR/RDTR_Ciampea/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json), server went down later the same day</sub> |
@@ -821,9 +839,9 @@ BPS has no open map service on the test date. The Bappenas layers below carry of
 | [Global and foreign](#global-and-foreign) | WMS | 9 | 0 | 0 | 1,631 |
 | [Global and foreign](#global-and-foreign) | WMTS | 2 | 0 | 0 | 1,384 |
 | [Global and foreign](#global-and-foreign) | WCS | 1 | 0 | 0 | 30 |
-| [National government](#national-government) | REST | 16 | 5 | 52 | 10,887 |
-| [National government](#national-government) | WMS | 0 | 1 | 1 | 0 |
-| [Provinces, cities and regencies](#provinces-cities-and-regencies) | REST | 5 | 1 | 13 | 7,021 |
+| [National government](#national-government) | REST | 17 | 6 | 52 | 10,944 |
+| [National government](#national-government) | WMS | 0 | 1 | 2 | 0 |
+| [Provinces, cities and regencies](#provinces-cities-and-regencies) | REST | 6 | 1 | 13 | 7,680 |
 
 To get WMS from an ArcGIS server, open one of its map services, change `/rest/services/` to `/services/`, and add `/WMSServer?service=WMS&request=GetCapabilities`. It works only if the agency turned WMS on for that service.
 
@@ -891,15 +909,17 @@ To get WMS from an ArcGIS server, open one of its map services, change `/rest/se
 | **ESDM geoportal gis5**<br><sub><https://geoportal.esdm.go.id/gis5/rest/services></sub> | REST | ✅ Working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | – | Electricity, renewable energy, marine geology<br><sub>36 map services. Layers not counted: the site asks automated tools not to crawl it, so only its own service list was read</sub> |
 | **Kementerian Dalam Negeri (Dukcapil)**<br><sub><https://gis.dukcapil.kemendagri.go.id/arcgis/rest/services></sub> | REST | ✅ Working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | 89 | Population and civil registration statistics<br><sub>77 map and 1 tile services. 4 services locked or failing, so their layers are not counted</sub> |
 | **Kementerian Kehutanan**<br><sub><https://geoportal.planologi.kehutanan.go.id/server/rest/services></sub> | REST | ✅ Working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | 1,492 | Forest area (kawasan hutan), forest permits, land cover, deforestation, fires<br><sub>77 map and 1 tile services. Forest area: folder Peta_Interaktif_2026, service KWSHUTAN_AR_250K</sub> |
+| **Kementerian Keuangan (DJKN)**<br><sub><https://sipkn.kemenkeu.go.id/arcgis/rest/services></sub> | REST | ✅ Working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | 57 | State-owned land and buildings, hazard to state assets, land prices<br><sub>32 map services. 1 service locked or failing, so its layers are not counted</sub> |
 | **Kementerian PU (Bina Marga)**<br><sub><https://gisportal.binamarga.pu.go.id/arcgis/rest/services></sub> | REST | ✅ Working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | 761 | National roads, bridges, toll roads, slopes<br><sub>636 map and 34 tile services</sub> |
 
 <details>
-<summary>Limited or not working (59)</summary>
+<summary>Limited or not working (61)</summary>
 
 | Server | Service | Status | Reason |
 | :-- | :-- | :-- | :-- |
 | **ATR/BPN DKI SIAP**<br><sub><https://dki-siap.atrbpn.go.id/server/rest/services></sub> | REST | ❌ Not working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | No answer |
-| **ATR/BPN Gistaru**<br><sub><https://gistaru.atrbpn.go.id/arcgis/rest/services></sub> | REST | ⚠️ Limited<br><sub>30&nbsp;Dec&nbsp;2026</sub> | Server is up, but its public list is empty |
+| **ATR/BPN geosvc**<br><sub>[https://geosvc.atrbpn.go.id/geoserver/ows](https://geosvc.atrbpn.go.id/geoserver/ows?service=WMS&request=GetCapabilities)</sub> | WMS | ❌ Not working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | No answer |
+| **ATR/BPN Gistaru**<br><sub><https://gistaru.atrbpn.go.id/arcgis/rest/services></sub> | REST | ⚠️ Limited<br><sub>30&nbsp;Dec&nbsp;2026</sub> | Server is up, but its public list is empty. Its spatial plan folders now ask for a login |
 | **ATR/BPN Inalandmap**<br><sub><http://inalandmap.bpn.go.id/ArcGIS/rest/services></sub> | REST | ❌ Not working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | Domain not found |
 | **Bappenas (old)**<br><sub><https://geoservices.bappenas.go.id:6081/arcgis/rest/services></sub> | REST | ❌ Not working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | Domain not found |
 | **BASARNAS**<br><sub><https://simasda.basarnas.go.id/arcgis/rest/services></sub> | REST | ❌ Not working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | No answer |
@@ -941,6 +961,7 @@ To get WMS from an ArcGIS server, open one of its map services, change `/rest/se
 | **Kementerian Pertanian (180.250.76.14)**<br><sub><http://180.250.76.14:6080/arcgis/rest/services></sub> | REST | ❌ Not working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | No answer |
 | **Kementerian Pertanian (203.190.36.46)**<br><sub><http://203.190.36.46/ArcGIS/rest/services></sub> | REST | ❌ Not working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | No answer |
 | **Kementerian Pertanian (deptan, old)**<br><sub><http://sig.deptan.go.id/arcgis/rest/services></sub> | REST | ❌ Not working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | Domain not found |
+| **Kementerian Pertanian (geoportal)**<br><sub><https://geoportal.pertanian.go.id/arcgis/rest/services></sub> | REST | ⚠️ Limited<br><sub>30&nbsp;Dec&nbsp;2026</sub> | Server is up and lists its folders, but opening them fails |
 | **Kementerian Pertanian (sig)**<br><sub><http://sig.pertanian.go.id/arcgis/rest/services></sub> | REST | ❌ Not working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | Domain not found |
 | **Kementerian PU aset**<br><sub><http://aset.pu.go.id/arcgis/rest/services></sub> | REST | ❌ Not working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | Domain not found |
 | **Kementerian PU Penataan Ruang**<br><sub><http://202.74.73.122/arcgis/rest/services></sub> | REST | ❌ Not working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | No answer |
@@ -969,6 +990,7 @@ To get WMS from an ArcGIS server, open one of its map services, change `/rest/se
 | **Jakarta Satu**<br><sub><https://jakartasatu.jakarta.go.id/server/rest/services></sub> | REST | ✅ Working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | 1,072 | City data: roads, water, waste, land, schools, health, flood<br><sub>596 map, 3 image and 2 tile services. 17 services locked or failing, so their layers are not counted</sub> |
 | **Jakarta Tata Ruang**<br><sub><https://tataruang.jakarta.go.id/server/rest/services></sub> | REST | ✅ Working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | 871 | Spatial plan (RDTR), buildings, base map<br><sub>541 map, 1 image and 2 tile services. 16 services locked or failing, so their layers are not counted</sub> |
 | **Kalimantan Timur SIMTARU**<br><sub><https://portal-simtaru.kaltimprov.go.id/server/rest/services></sub> | REST | ✅ Working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | 407 | Spatial plan, irrigation areas, farmland, administration<br><sub>104 map services. 1 service locked or failing, so its layers are not counted</sub> |
+| **Kota Tangerang**<br><sub><https://maps.tangerangkota.go.id/arcgis/rest/services></sub> | REST | ✅ Working<br><sub>30&nbsp;Dec&nbsp;2026</sub> | 659 | Spatial plan (RDTR), roads, public facilities, environment, flood<br><sub>350 map, 3 image and 2 tile services. 1 service locked or failing, so its layers are not counted</sub> |
 
 <details>
 <summary>Limited or not working (14)</summary>
